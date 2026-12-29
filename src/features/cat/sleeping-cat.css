@@ -1,0 +1,32 @@
+/* Спящий котик: одна картинка (760 × 487), двигается целиком */
+.sleeper { position: relative; width: 100%; aspect-ratio: 760 / 487; container-type: inline-size; }
+.sleeper__cat { all: unset; box-sizing: border-box; position: absolute; inset: 0; cursor: pointer; border-radius: 30%; -webkit-tap-highlight-color: transparent; }
+.sleeper__cat:focus-visible { outline: 3px solid #fff6d8; outline-offset: 2px; }
+.sleeper__pose { position: absolute; inset: 0; transform-origin: 50% 100%; animation: sleep-breathe 4.6s ease-in-out infinite; }
+.sleeper img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(40, 20, 40, .35)); }
+.sleeper__cat { animation: sleep-shift 23s ease-in-out infinite; transform-origin: 50% 100%; }
+
+.sleeper--awake .sleeper__cat { animation: none; }
+.sleeper--awake .sleeper__pose { animation: sleep-stretch 1.4s cubic-bezier(.3, .7, .3, 1) both, sleep-breathe 2.2s ease-in-out 1.4s infinite; }
+
+/* z-z-Z над головой */
+.sleeper__zzz { position: absolute; inset: 0; pointer-events: none; }
+.sleeper__zzz i { position: absolute; left: 33%; top: 8%; font: 700 clamp(11px, 7cqw, 18px) / 1 'Yeseva One', Georgia, serif; font-style: normal; color: #fff7e6; text-shadow: 0 0 6px rgba(120, 90, 190, .9), 0 1px 0 rgba(90, 60, 140, .7); opacity: 0; animation: sleep-z 6.6s ease-in infinite; }
+.sleeper__zzz i:nth-child(2) { animation-delay: 2.2s; font-size: 1.25em; }
+.sleeper__zzz i:nth-child(3) { animation-delay: 4.4s; font-size: 1.55em; }
+.sleeper--awake .sleeper__zzz { display: none; }
+
+/* реплика */
+.sleeper__bubble { position: absolute; z-index: 3; left: 50%; bottom: calc(100% - 4%); translate: -50% 0; width: max-content; max-width: min(240px, 46vw); margin: 0; padding: 9px 13px; border-radius: 16px; background: #fffaf2; color: #4b3a58; border: 2px solid #c9b3d6; box-shadow: 0 6px 18px rgba(70, 35, 70, .28); font: 600 clamp(12px, 1.05vw, 15px) / 1.35 Nunito, system-ui, sans-serif; text-align: center; animation: sleep-pop .28s ease-out both; pointer-events: none; }
+.sleeper__bubble::after { content: ''; position: absolute; left: 50%; top: 100%; width: 12px; height: 12px; translate: -50% -55%; rotate: 45deg; background: #fffaf2; border: solid #c9b3d6; border-width: 0 2px 2px 0; }
+
+@keyframes sleep-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.045); } }
+@keyframes sleep-stretch { 0% { transform: scale(1, 1); } 25% { transform: scale(1.05, .95) translateY(1%); } 55% { transform: scale(.98, 1.09) translateY(-1.5%) rotate(-1.5deg); } 100% { transform: scale(1.01, 1.03) translateY(-.5%); } }
+@keyframes sleep-shift { 0%, 83%, 100% { transform: none; } 88% { transform: translateX(-.7%) rotate(-.7deg); } 94% { transform: translateX(.3%) rotate(.3deg); } }
+@keyframes sleep-z { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: .95; } 80% { opacity: .6; } 100% { opacity: 0; transform: translate(26px, -34px) scale(1.1); } }
+@keyframes sleep-pop { from { opacity: 0; transform: translateY(6px) scale(.92); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sleeper__pose, .sleeper__cat, .sleeper__zzz i, .sleeper__bubble, .sleeper--awake .sleeper__pose { animation: none; }
+  .sleeper__zzz i:nth-child(1) { opacity: .9; }
+}

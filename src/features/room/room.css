@@ -1,0 +1,75 @@
+.room { position: relative; width: 100%; height: max(100svh, 600px); overflow: hidden; container-type: size; isolation: isolate; }
+/* «единица комнаты»: вся композиция 100 × 62.5 единиц и всегда помещается целиком */
+.room > * { --u: min(1cqw, 1.6cqh); --floor: calc(var(--u) * 16); }
+.room__wall { position: absolute; inset: 0 0 var(--floor);
+  background:
+    linear-gradient(#fbf1e8, #e9d8d7) bottom / 100% calc(var(--u) * 1.1) no-repeat,
+    /* деревянные панели внизу стены */
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--u) * 5.4), rgba(122, 82, 110, .22) 0 calc(var(--u) * 5.7), rgba(255, 255, 255, .5) 0 calc(var(--u) * 6)) bottom / 100% calc(var(--u) * 9) no-repeat,
+    linear-gradient(#f6e9e2, #e3cfd1) bottom / 100% calc(var(--u) * 10) no-repeat,
+    /* обои в мягкую полоску */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .13) 0 calc(var(--u) * 1.6), transparent 0 calc(var(--u) * 4)),
+    linear-gradient(#e6d3df, #cdb3c8 70%, #bda0b8);
+}
+.room__floor { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--floor); }
+/* свет: тёплый от камина и торшера, холодный из окна, тёмные углы */
+.room__lights { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(calc(var(--u) * 30) calc(var(--u) * 26) at calc(50% + var(--u) * 31) calc(100% - var(--u) * 20), rgba(255, 168, 92, .42), transparent 70%),
+    radial-gradient(calc(var(--u) * 17) calc(var(--u) * 22) at calc(50% - var(--u) * 45) calc(100% - var(--u) * 38), rgba(255, 214, 150, .5), transparent 70%),
+    radial-gradient(calc(var(--u) * 20) calc(var(--u) * 14) at calc(50% - var(--u) * 27) calc(100% - var(--u) * 11), rgba(160, 190, 255, .22), transparent 70%),
+    radial-gradient(130% 100% at 50% 60%, transparent 52%, rgba(55, 30, 68, .42));
+}
+.room__garland { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='46'%3E%3Cpath d='M0 4Q80 46 160 4' fill='none' stroke='%234f7a72' stroke-width='7'/%3E%3Cg fill='%23ffe2a0'%3E%3Ccircle cx='28' cy='19' r='9' opacity='.3'/%3E%3Ccircle cx='28' cy='19' r='4'/%3E%3Ccircle cx='80' cy='28' r='9' opacity='.3'/%3E%3Ccircle cx='80' cy='28' r='4'/%3E%3Ccircle cx='132' cy='19' r='9' opacity='.3'/%3E%3Ccircle cx='132' cy='19' r='4'/%3E%3C/g%3E%3C/svg%3E") repeat-x top center; }
+
+.room__prop { position: absolute; pointer-events: none; left: calc(50% + var(--x) * var(--u)); bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); translate: -50% 0; }
+.room__prop > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.room__window { --x: -29; --y: 21; --w: 29; filter: drop-shadow(0 8px 10px rgba(70, 35, 70, .25)); }
+.room__fireplace { --x: 31; --y: 13; --w: 30; filter: drop-shadow(0 10px 12px rgba(70, 35, 70, .35)); }
+.room__wreath { --x: 31; --y: 42; --w: 11; }
+.room__lamp { --x: -46; --y: 9; --w: 8; }
+.room__chair { --x: -33; --y: 4; --w: 18; }
+/* котик лежит на сиденье кресла (кресло: x −33, y 4, ширина 18; сиденье — на 40 % высоты кресла) */
+.room__sleeper { --x: -34; --y: 9.4; --w: 12.6; pointer-events: none; z-index: 1; }
+.room__sleeper .sleeper__cat, .room__sleeper .sleeper__bubble { pointer-events: auto; }
+.room__sleeper .sleeper__bubble { pointer-events: none; }
+.room__logs { --x: 46; --y: 8; --w: 8; }
+.room__rug { --x: 0; --y: 0; --w: 50; }
+
+/* снег только за стеклом (доли окна повторяют проём из SVG 300×320) */
+.room__snow { position: absolute; left: 19%; width: 62%; top: 10.3%; height: 76.6%; overflow: hidden; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+.room__snow i { position: absolute; left: 0; right: 0; top: -120px; bottom: 0; background-image: radial-gradient(circle, #fff 1.8px, transparent 2.6px), radial-gradient(circle, rgba(255, 255, 255, .8) 1.2px, transparent 1.8px); background-size: 47px 60px, 31px 40px; background-position: 5px 8px, 19px 23px; animation: room-snow 7s linear infinite; }
+.room__snow i + i { background-size: 67px 120px, 53px 60px; background-position: 30px 40px, 9px 11px; animation-duration: 12s; }
+@keyframes room-snow { to { transform: translateY(120px); } }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame 1.7s ease-in-out infinite; }
+@keyframes flame { 30% { transform: scale(.94, 1.09) skewX(3deg); } 65% { transform: scale(1.04, .93) skewX(-3deg); } }
+.spark { animation: spark 3.4s ease-out infinite; opacity: 0; }
+@keyframes spark { 10% { opacity: .9; } 70% { opacity: 0; transform: translate(6px, -70px); } }
+
+.room header { position: absolute; left: 12px; right: 12px; top: 46px; text-align: center; text-shadow: 0 1px 10px rgba(255, 250, 243, .95), 0 0 3px rgba(255, 250, 243, .9); }
+.room__tree { position: absolute; left: 50%; bottom: calc(var(--u) * 1.5); width: calc(var(--u) * 36); translate: -50% 0; }
+.room__tree .tree { width: 100%; min-width: 0; }
+/* на ковре своя тень, снежный холмик под ёлкой внутри дома не нужен */
+.room__tree .tree__snow { display: none; }
+
+/* телефон и вертикальный планшет: окно и камин у дальней стены, ёлка впереди них */
+@container (max-aspect-ratio: 1/1) {
+  .room > * { --u: min(1cqw, .5cqh); --floor: calc(var(--u) * 96); }
+  .room__window { --x: -24.5; --y: 101; --w: 50; }
+  .room__fireplace { --x: 25; --y: 93; --w: 46; }
+  .room__wreath { --x: 25; --y: 142; --w: 18; }
+  .room__lamp { display: none; }
+  /* кресло с котиком — в отмеченной области слева, под окном (вместе с облачком реплики) */
+  .room__chair { --x: -36; --y: 75; --w: 27; }
+  .room__sleeper { --x: -37.5; --y: 83.1; --w: 18.9; }
+  .room__sleeper .sleeper__bubble { left: 0; translate: 0 0; max-width: min(190px, 52vw); }
+  .room__sleeper .sleeper__bubble::after { left: 28%; }
+  .room__logs { --x: 40; --y: 70; --w: 16; }
+  .room__rug { --x: 0; --y: 0; --w: 98; }
+  .room__tree { bottom: calc(var(--u) * 5); width: calc(var(--u) * 90); }
+  .room__lights { background:
+    radial-gradient(calc(var(--u) * 55) calc(var(--u) * 45) at calc(50% + var(--u) * 25) calc(100% - var(--u) * 108), rgba(255, 168, 92, .42), transparent 70%),
+    radial-gradient(130% 100% at 50% 60%, transparent 55%, rgba(55, 30, 68, .36)); }
+}
+body:has(.room)::before { display: none; }

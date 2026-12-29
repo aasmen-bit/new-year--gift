@@ -1,0 +1,79 @@
+.year { max-width: 760px; margin: 0 auto; padding: 20px 12px 90px; display: flex; flex-direction: column; align-items: center; animation: year-in .4s ease-out; }
+@keyframes year-in { from { opacity: 0; transform: translateY(10px); } }
+.year__back { align-self: flex-start; }
+.year__head { text-align: center; }
+.year__head h1 { margin: 8px 0 4px; font-size: clamp(1.9rem, 6vw, 3rem); overflow-wrap: anywhere; }
+.year__head h1:focus { outline: none; }
+.year__head p { margin: 0 auto 14px; max-width: 56ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.year__extra { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.year__extra img { max-width: min(220px, 44vw); max-height: 200px; border: 6px solid #fffaf4; border-radius: 4px; box-shadow: var(--paper-shadow); }
+
+.season--winter { --tint: #dbe8f4; --ink: #4f6f97; }
+.season--spring { --tint: #f7dfe6; --ink: #9a4c6c; }
+.season--summer { --tint: #f9ebc8; --ink: #8a6420; }
+.season--autumn { --tint: #f0d6c8; --ink: #8c463a; }
+
+.yline { list-style: none; margin: 0; padding: 0; width: 100%; }
+.ystop:first-child { border-radius: 28px 28px 0 0; }
+.ystop:last-child { border-radius: 0 0 28px 28px; }
+.ystop { position: relative; background-color: var(--tint); }
+/* мягкий переход между сезонами и узор: статичный фон, без анимации */
+.ystop[data-kind='season'] { background: linear-gradient(transparent, var(--tint) 60%); }
+.ystop[data-kind='season']::before { content: ''; position: absolute; inset: 0; opacity: .55; pointer-events: none;
+  background-image: radial-gradient(circle, #fff 2.5px, transparent 3.5px), radial-gradient(circle, #fff 1.5px, transparent 2.5px); background-size: 83px 71px, 47px 53px; }
+.ystop.season--spring[data-kind='season']::before { background-image: radial-gradient(ellipse 5px 3px, #e58fae 90%, transparent), radial-gradient(ellipse 3px 5px, #fff 90%, transparent); }
+.ystop.season--summer[data-kind='season']::before { background-image: radial-gradient(circle, #f0b93f 2px, transparent 3px), radial-gradient(circle, #fff 2px, transparent 3px); }
+.ystop.season--autumn[data-kind='season']::before { background-image: radial-gradient(ellipse 6px 3px, #c4764f 90%, transparent), radial-gradient(ellipse 3px 5px, #a4495c 90%, transparent); }
+
+.ytrail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ytrail path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.ytrail__base { stroke: #fffaf4; stroke-width: 12px; }
+.ytrail__dash { stroke: var(--ink); stroke-width: 3px; stroke-dasharray: 2 10; }
+
+.ybanner { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 24px; border: 6px double var(--tint); border-radius: 999px; background: #fffaf4; color: var(--ink); box-shadow: var(--paper-shadow); font-size: 1.6rem; white-space: nowrap; }
+.ybanner svg { width: 24px; height: 24px; }
+.yempty { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 4px 16px; border-radius: 999px; background: #fffaf4; font-size: .9rem; white-space: nowrap; }
+
+/* кнопка события: узел стоит точно на линии, подпись — со стороны центра */
+.yevent { position: absolute; z-index: 1; left: var(--x); top: 50%; translate: -28px -50%; display: flex; align-items: center; gap: 10px; width: calc(82% - 12px + 28px); max-width: 390px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.yevent--right { flex-direction: row-reverse; text-align: right; translate: calc(-100% + 28px) -50%; }
+.yevent__node { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--ink); background: #fffaf4; color: var(--ink); box-shadow: 0 0 0 5px rgba(255, 250, 244, .8), var(--paper-shadow); transition: transform .2s; }
+.yevent__node svg { width: 28px; height: 28px; }
+.yevent:hover .yevent__node, .yevent:focus-visible .yevent__node { transform: scale(1.12) rotate(8deg); }
+.yevent__label { min-width: 0; padding: 8px 14px; border-radius: 16px; background: #fffaf4; box-shadow: var(--paper-shadow); }
+.yevent__label small { display: block; color: var(--ink); font-weight: 800; }
+.yevent__label b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; overflow-wrap: anywhere; }
+.ystop:has(.ypreview) { z-index: 3; }
+.ypreview { position: absolute; top: calc(100% + 8px); left: 66px; width: min(260px, calc(100% - 66px)); display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 14px; background: #fffdf9; box-shadow: 0 14px 30px -12px rgba(70, 40, 70, .5); text-align: left; font-size: .9rem; pointer-events: none; overflow-wrap: anywhere; animation: year-in .2s ease-out; }
+.ypreview--up { top: auto; bottom: calc(100% + 8px); }
+.yevent--right .ypreview { left: auto; right: 66px; }
+.ypreview img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; }
+
+.ystop > :not(.ytrail) { opacity: 0; transition: opacity .5s ease, scale .5s ease; scale: .92; }
+.ystop.is-in > :not(.ytrail) { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .ystop > :not(.ytrail) { opacity: 1; scale: 1; transition: none; } .year, .ypreview { animation: none; } }
+
+/* карточка события */
+html.has-card, html.has-card body { overflow: hidden; }
+.ecard { position: fixed; inset: 0; z-index: 45; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 12px; }
+.app--editing .ecard { right: var(--editor-w); }
+.ecard__shade { position: absolute; inset: 0; background: rgba(72, 49, 76, .55); animation: fade-in .3s ease; }
+.ecard__sheet { position: relative; width: min(620px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 8px; border-radius: 22px; background: var(--tint); box-shadow: 0 30px 70px -20px rgba(50, 25, 50, .6); animation: year-in .35s ease-out; }
+.ecard__sheet:focus { outline: none; }
+.ecard__scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 20px clamp(12px, 4vw, 32px) 24px; border-radius: 16px; background: var(--paper); text-align: center; }
+.ecard__icon { display: inline-block; width: 30px; color: var(--ink); }
+.ecard h2 { margin: 4px 24px; font-size: clamp(1.4rem, 5vw, 2rem); overflow-wrap: anywhere; }
+.ecard__date { margin: 0 0 16px; color: var(--ink); font-weight: 800; }
+.ecard__text { margin: 16px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.ecard__close { position: absolute; right: 12px; top: 12px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fffaf4; color: var(--wine); font-size: 1.1rem; cursor: pointer; box-shadow: var(--paper-shadow); }
+.gallery__main { margin: 0; padding: 8px; background: #fff; box-shadow: var(--paper-shadow); height: clamp(180px, 46svh, 420px); touch-action: pan-y; }
+.gallery__main img { width: 100%; height: 100%; object-fit: contain; animation: fade-in .3s ease; }
+.gallery__nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; font-weight: 800; }
+.gallery__nav button { width: 44px; height: 44px; border: 2px solid #d7c3d3; border-radius: 50%; background: #fffaf4; color: var(--wine); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; padding: 4px; }
+.gallery__thumbs button { flex: none; width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #f5e8ec; cursor: pointer; }
+.gallery__thumbs button:first-child { margin-left: auto; }
+.gallery__thumbs button:last-child { margin-right: auto; }
+.gallery__thumbs button[aria-pressed='true'] { border-color: var(--wine); }
+.gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 820px) { .app--editing .ecard { right: 0; } }

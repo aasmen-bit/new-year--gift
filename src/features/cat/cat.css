@@ -1,0 +1,42 @@
+.cat { position: relative; width: var(--cat-size, 188px); aspect-ratio: 607 / 574; flex: none; }
+.cat__body { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.cat img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.cat__layer { position: absolute; inset: 0; }
+.cat__layer img { position: absolute; inset: 0; opacity: 0; transition: opacity .22s ease; }
+.cat__layer img[data-on='true'] { opacity: 1; }
+/* моргание и ухо — мгновенная смена кадра, как в пиксельных играх */
+.cat__layer img[data-frame='blink'], .cat__layer img[data-frame='ear'],
+.cat--neutral .cat__layer img[data-frame='neutral'] { transition: none; }
+.cat__layer--torso { clip-path: inset(56% 0 0 0); }
+.cat__layer--head { clip-path: inset(0 0 41% 0); transform-origin: 50% 58%; }
+.cat--neutral .cat__layer--head { animation: tilt 7s ease-in-out infinite; }
+.cat--sad .cat__layer--head { transform: translateY(2%) rotate(-2.5deg); transition: transform .5s ease; }
+.cat--neutral .cat__body { animation: breathe 3.2s ease-in-out infinite; }
+.cat--happy .cat__body { animation: hop 0.55s ease-out 2; }
+.cat--celebrate .cat__body { animation: hop 0.7s ease-out infinite; }
+.cat--sad .cat__body { animation: droop 0.5s ease-out forwards; }
+.cat__tear { position: absolute; left: 36.5%; top: 45%; width: 4px; height: 7px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #bfe0f2; animation: tear 1.3s ease-in infinite; }
+.cat__tear--1 { left: 58.5%; animation-delay: 0.5s; }
+.cat__sparks i {
+  position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; opacity: 0;
+  background: #e9a3b6; clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  animation: spark 1.3s ease-out infinite;
+}
+.cat__sparks i:nth-child(3n) { background: #a9cbe0; }
+.cat__sparks i:nth-child(3n + 1) { background: #b3a2d3; }
+.cat__sparks i:nth-child(1) { --dx: -90px; --dy: -40px; }
+.cat__sparks i:nth-child(2) { --dx: 92px; --dy: -34px; animation-delay: .15s; }
+.cat__sparks i:nth-child(3) { --dx: -60px; --dy: -76px; animation-delay: .3s; }
+.cat__sparks i:nth-child(4) { --dx: 56px; --dy: -80px; animation-delay: .45s; }
+.cat__sparks i:nth-child(5) { --dx: 0px; --dy: -96px; animation-delay: .6s; }
+.cat__sparks i:nth-child(6) { --dx: -102px; --dy: 18px; animation-delay: .2s; }
+.cat__sparks i:nth-child(7) { --dx: 104px; --dy: 22px; animation-delay: .5s; }
+.cat__sparks i:nth-child(8) { --dx: -34px; --dy: -96px; animation-delay: .75s; }
+.cat__sparks i:nth-child(9) { --dx: 32px; --dy: -60px; animation-delay: .9s; }
+.cat__sparks i:nth-child(10) { --dx: 76px; --dy: -70px; animation-delay: 1.05s; }
+@keyframes breathe { 50% { transform: scale(1.015, 0.985); } }
+@keyframes hop { 40% { transform: translateY(-14%) scale(0.97, 1.03); } 75% { transform: scale(1.05, 0.95); } }
+@keyframes droop { to { transform: scale(1.03, 0.95); } }
+@keyframes tear { from { transform: translateY(0); opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+@keyframes spark { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; } }
+@keyframes tilt { 0%, 38%, 100% { transform: none; } 48%, 62% { transform: rotate(1.6deg); } 74% { transform: translateY(0.8%); } }

@@ -1,0 +1,37 @@
+/* Помощник: маленький гид в нижнем левом углу (справа лежат кнопка редактора и сама панель). */
+.cmp { --av-h: clamp(130px, 24svh, 200px); --bub: #fdeaf1; position: fixed; left: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 36; pointer-events: none; }
+.cmp[data-char='girl-02'], .cmp-toast[data-char='girl-02'] { --bub: #efe6fb; }
+.cmp[data-char='boy-01'], .cmp-toast[data-char='boy-01'] { --bub: #e4f0fa; }
+.cmp[data-char='boy-02'], .cmp-toast[data-char='boy-02'] { --bub: #def4f1; }
+.cmp__stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; transform-origin: 20% 100%; }
+.cmp--in .cmp__stack { animation: cmp-in .45s cubic-bezier(.3, .8, .3, 1) both; }
+.cmp--out .cmp__stack { animation: cmp-out .38s ease-in both; }
+@keyframes cmp-in { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+@keyframes cmp-out { to { opacity: 0; transform: translateY(18px) scale(.97); } }
+.cmp__live { max-width: min(250px, calc(100vw - 20px)); }
+.cmp__bubble, .cmp-toast { position: relative; margin: 0 0 10px 6px; padding: 9px 14px; border: 2px solid #d7c3d3; border-radius: 18px; background: var(--bub); color: var(--plum); font: 700 .92rem / 1.4 var(--body); box-shadow: var(--paper-shadow); overflow-wrap: anywhere; pointer-events: auto; }
+.cmp__bubble { animation: cmp-pop .3s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 18% 100%; }
+@keyframes cmp-pop { from { opacity: 0; transform: scale(.85) translateY(6px); } }
+/* хвостик облачка смотрит на персонажа */
+.cmp__bubble::before { content: ''; position: absolute; left: 22px; bottom: -9px; width: 14px; height: 14px; border: solid #d7c3d3; border-width: 0 2px 2px 0; background: var(--bub); rotate: 45deg; skew: -8deg -8deg; }
+.cmp__menu { display: grid; gap: 2px; width: min(260px, calc(100vw - 20px)); padding: 6px; border: 3px double #d7c3d3; border-radius: 20px; background: var(--paper); box-shadow: 0 14px 28px -16px rgba(90, 55, 80, .6); pointer-events: auto; animation: cmp-pop .25s ease-out both; transform-origin: 10% 100%; }
+.cmp__menu button { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 14px; background: none; color: var(--plum); font: 800 .92rem var(--body); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cmp__menu button:hover { background: #f5e8ec; }
+.cmp__menu button:last-child { color: var(--violet); }
+.cmp__char { position: relative; display: block; min-width: 44px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 5px 6px rgba(75, 54, 80, .28)); }
+.cmp__char:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 14px; }
+.cmp__sprite { display: grid; place-items: end center; height: var(--av-h); }
+/* на странице выбора персонаж уже на сцене: реплика — плашка внизу экрана */
+.cmp-toast { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 36; translate: -50% 0; max-width: min(340px, calc(100vw - 24px)); margin: 0; text-align: center; animation: cmp-toast .35s ease-out both; pointer-events: none; }
+@keyframes cmp-toast { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 600px) {
+  .cmp { --av-h: clamp(96px, 17svh, 132px); left: 6px; }
+  .cmp__bubble { font-size: .88rem; padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp--in .cmp__stack { animation: cmp-fade .25s both !important; }
+  .cmp--out .cmp__stack { animation: cmp-fade-out .2s both !important; }
+  .cmp__bubble, .cmp__menu, .cmp-toast { animation: none !important; }
+}
+@keyframes cmp-fade { from { opacity: 0; } }
+@keyframes cmp-fade-out { to { opacity: 0; } }

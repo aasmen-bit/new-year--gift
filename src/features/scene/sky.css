@@ -1,0 +1,40 @@
+/* Зимний вечер: один неподвижный слой под всеми страницами. */
+.sky {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #241b49 0%, #3b2a62 28%, #67447c 54%, #a4648e 74%, #d99aa6 90%, #efc2bc 100%);
+}
+.sky[data-hidden] { display: none; }
+.sky__aurora {
+  position: absolute; left: -20%; right: -20%; top: -10%; height: 60%; opacity: .7;
+  background:
+    radial-gradient(45% 36% at 24% 46%, rgba(125, 214, 208, .38), transparent 70%),
+    radial-gradient(38% 30% at 68% 30%, rgba(205, 180, 240, .42), transparent 70%),
+    radial-gradient(30% 24% at 52% 62%, rgba(247, 188, 214, .26), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { transform: translate3d(5%, 3%, 0) scale(1.08); opacity: .95; } }
+.sky__moon {
+  position: absolute; right: 8%; top: 7%; width: clamp(46px, 7vw, 88px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #fffdf2, #fdeecb 55%, #f3d9ae);
+  box-shadow: 0 0 30px 8px rgba(255, 236, 196, .45), 0 0 110px 40px rgba(255, 214, 190, .2);
+}
+.sky__star { position: absolute; border-radius: 50%; background: #fff8e8; box-shadow: 0 0 6px 1px rgba(255, 240, 215, .7); animation: star 4s ease-in-out infinite; }
+@keyframes star { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
+.sky__comet { position: absolute; left: 12%; top: 14%; width: 110px; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, transparent, #fff6e0); transform: rotate(22deg); animation: comet 13s ease-in 4s infinite; }
+@keyframes comet { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 10%, 100% { opacity: 0; translate: 340px 138px; } }
+.sky__land { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(120px, 24vh, 250px); }
+.sky__snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.tap-spark { position: fixed; left: 0; top: 0; z-index: 80; width: 13px; height: 13px; pointer-events: none; background: #ffe3a3; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 4px #fff); }
+.tap-spark:nth-of-type(3n) { background: #f7bcd6; }
+.tap-spark:nth-of-type(3n + 1) { background: #cdb4f0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__aurora, .sky__star, .sky__comet { animation: none; }
+  .sky__comet { display: none; }
+}
+
+/* на телефоне луна уходит в угол, чтобы не оказываться под заголовком */
+@media (max-width: 600px) {
+  .sky__moon { right: -12px; top: 14px; width: 46px; }
+}
